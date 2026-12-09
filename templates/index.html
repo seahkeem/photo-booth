@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PHOTO BOOTH</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="Photo Booth Logo" />
+        <img
+          src="{{ url_for('static', filename='images/project-credit.svg') }}"
+          alt="Photo Booth Credit"
+        />
+      </header>
+
+      <main class="main">
+        <section class="intro">
+          <h1>Bika ibihe byiza!</h1>
+        </section>
+
+        <div id="camera-screen">
+          <section class="camera-section" id="camera-section">
+            <div class="camera-frame">
+              <canvas id="first-shot" class="first-shot" width="576" height="288" hidden></canvas>
+
+              <div class="live-slot">
+                <video id="camera" autoplay playsinline muted></video>
+
+                <div id="countdown-overlay" class="countdown-overlay">
+                  <div id="countdown-number" class="countdown-number">3</div>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" id="capture-btn" class="capture-button">TAKE PHOTO</button>
+          </section>
+        </div>
+
+        <div id="preview-screen" class="preview-screen">
+          <section class="preview-section">
+            <div class="result-frame">
+              <canvas id="result-canvas" class="result-canvas" width="576" height="576"></canvas>
+              <img
+                class="result-logo"
+                src="{{ url_for('static', filename='images/result-logo.svg') }}"
+                alt="Photo Booth"
+              />
+              <time id="result-date" class="result-date"></time>
+              <div class="result-placeholder" id="result-placeholder">
+                <span>YOUR FINAL PHOTO</span>
+                <p>Two photos will appear here.</p>
+              </div>
+            </div>
+
+            <div class="result-actions">
+              <button type="button" id="retake-btn" class="secondary-button" disabled>
+                RETAKE
+              </button>
+
+              <div class="print-control">
+                <button type="button" id="print-btn" class="primary-button" disabled>PRINT</button>
+
+                <div class="copy-stepper" role="group" aria-label="Print quantity">
+                  <button type="button" id="copy-down" aria-label="Decrease copies" disabled>
+                    ⏷
+                  </button>
+                  <output
+                    id="print-copies"
+                    class="print-copies"
+                    aria-label="Copies"
+                    aria-live="polite"
+                    >1</output
+                  >
+                  <button type="button" id="copy-up" aria-label="Increase copies">⏶</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+      <div class="queue-panel"><div id="queue-items"></div></div>
+    </div>
+    <div
+      id="error-modal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-message"
+      hidden
+    >
+      <div class="modal-card">
+        <p id="modal-message" class="modal-message"></p>
+        <div class="modal-actions">
+          <button type="button" id="modal-close-btn" class="modal-button">OK</button>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="{{ url_for('static', filename='js/script.js') }}"></script>
+  </body>
+</html>
