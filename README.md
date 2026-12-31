@@ -136,7 +136,7 @@ Python 백엔드는 Google Python Style Guide를 기준으로 정리했고, 프�
 python tests/test_print_errors.py
 ```
 
-### 프런트엔드 검사
+### 프론트엔드 검사
 
 `package.json`, `package-lock.json`, `.eslintrc.json`, `.prettierrc`가 있는 프로젝트 루트에서 실행합니다.
 
